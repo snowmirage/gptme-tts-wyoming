@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0", "setuptools-scm>=8.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gptme-tts-wyoming"
+version = "0.1.0"
+description = "gptme TTS plugin using Wyoming protocol for XTTS/Piper/etc."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    {name = "brandon emerson", email = "be2rit@gmail.com"},
+]
+dependencies = [
+    "wyoming>=1.5.0",
+    "gptme>=0.31.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
