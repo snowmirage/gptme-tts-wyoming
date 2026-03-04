@@ -21,7 +21,7 @@ In your gptme config (`~/.config/gptme/config.toml` or `gptme.toml`):
 ```toml
 [env]
 # Point at your Wyoming TTS server
-WYOMING_TTS_HOST = "10.2.0.117"
+WYOMING_TTS_HOST = "10.2.0.123"
 WYOMING_TTS_PORT = "10200"
 
 # Load this plugin's tool module and disable the built-in TTS
@@ -38,7 +38,7 @@ GPTME_VOICE_FINISH = "true"
 
 | Variable | Default | Description |
 |---|---|---|
-| `WYOMING_TTS_HOST` | `10.2.0.117` | Wyoming TTS server host |
+| `WYOMING_TTS_HOST` | `10.2.0.123` | Wyoming TTS server host |
 | `WYOMING_TTS_PORT` | `10200` | Wyoming TTS server port |
 | `GPTME_TTS_VOICE` | *(none)* | Voice name to request |
 | `GPTME_TTS_SPEED` | `1.0` | Speech speed (0.5-2.0) |

@@ -22,7 +22,7 @@ from gptme.util.sound import set_volume as set_audio_volume
 log = logging.getLogger(__name__)
 
 # Wyoming server defaults (wyoming-xtts on Unraid GPU 0)
-WYOMING_HOST = os.getenv("WYOMING_TTS_HOST", "10.2.0.117")
+WYOMING_HOST = os.getenv("WYOMING_TTS_HOST", "10.2.0.123")
 WYOMING_PORT = int(os.getenv("WYOMING_TTS_PORT", "10200"))
 
 # TTS state
