@@ -352,9 +352,34 @@ def stop():
 
 
 def speak_on_generation(message, workspace=None, **kwargs):
-    """Hook: auto-speak assistant messages."""
+    """Hook: auto-speak assistant messages.
+
+    Skips messages that are just completion-loop acknowledgments
+    (short responses to gptme's 'did you mean to finish?' prompt).
+    """
     if message.role != "assistant":
         return
+
+    # Clean the content to see what would actually be spoken
+    cleaned = clean_for_speech(message.content).strip()
+
+    # Skip empty messages or messages that are just complete tool calls
+    if not cleaned:
+        yield
+        return
+
+    # Skip short meta-responses in the auto-reply loop (e.g. "I've already said hello",
+    # "Got it — no tool call needed", "I'm done here", etc.)
+    # These are typically under 100 chars and follow a system auto-reply prompt
+    completion_phrases = [
+        "already", "done", "complete", "finished", "no tool", "nothing more",
+        "no further", "that's it", "that's all",
+    ]
+    if len(cleaned) < 100 and any(p in cleaned.lower() for p in completion_phrases):
+        log.debug(f"Skipping completion-loop message: {cleaned[:60]}...")
+        yield
+        return
+
     speak(message.content)
     yield
 
