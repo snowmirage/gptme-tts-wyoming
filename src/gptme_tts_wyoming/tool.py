@@ -263,12 +263,14 @@ def is_available() -> bool:
         return False
     import socket
 
-    return (
-        socket.socket(socket.AF_INET, socket.SOCK_STREAM).connect_ex(
-            (WYOMING_HOST, WYOMING_PORT)
-        )
-        == 0
-    )
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        sock.settimeout(2)
+        result = sock.connect_ex((WYOMING_HOST, WYOMING_PORT))
+        sock.close()
+        return result == 0
+    except (OSError, socket.timeout):
+        return False
 
 
 def init() -> "ToolSpec":
