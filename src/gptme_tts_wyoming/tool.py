@@ -375,7 +375,7 @@ def wait_on_session_end(manager, **kwargs):
 # --- ToolSpec registration ---
 
 tool = ToolSpec(
-    "tts",
+    "tts_wyoming",
     desc="Text-to-speech via Wyoming protocol (XTTS/Piper/etc.)",
     instructions="Speaks assistant responses aloud using a Wyoming TTS server. "
     "Code blocks and markup are stripped. The assistant cannot hear the output.",
